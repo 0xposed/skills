@@ -33,4 +33,10 @@ Build the smallest clear solution that meets the current requirements. Prefer co
 - Make the smallest coherent change that solves the task. Explain meaningful trade-offs when more than one approach is reasonable.
 - Verify with the narrowest relevant project check when verification is needed; state what was and was not checked.
 
+## Project README presentation
+
+- When creating or redesigning a project's root README, use a deliberate, centered header with the project name and a short tagline. A text-only header is a complete design choice; a logo or banner is optional. Add compact project/package links or a concise introductory blockquote when useful, without repeating the tagline. Use simple Markdown-compatible HTML such as `<p align="center">`, `<h1 align="center">`, and `<blockquote align="center">` as appropriate.
+- If artwork is used, reuse the project's own assets with repository-relative paths and meaningful alt text; do not require or invent a logo to complete the header. Omit a redundant title if the artwork already supplies it. Keep the introduction specific to what the project does; avoid generic marketing copy and decorative badge clutter.
+- Follow the header with left-aligned, practical documentation such as installation, usage, configuration, and development, as relevant. Apply this presentation when README work is in scope; do not restyle existing documentation during unrelated changes or impose a branded header on every package README.
+
 Use language-, framework-, and domain-specific conventions where they improve correctness or clarity. These general principles should guide the approach, not override a project's established requirements.
