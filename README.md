@@ -1,6 +1,15 @@
-# Codex skills
+<h1 align="center">Agent skills</h1>
 
-This repository contains the portable Codex skills maintained here. Keep machine-specific Codex settings, credentials, caches, plugins, and session data in the local Codex home; they do not belong in this repository.
+<p align="center">Clear code. Deliberate interfaces. Less ceremony.</p>
+
+<p align="center">
+  <a href="#skills-in-this-repository">Skills</a> ·
+  <a href="#install">Install</a>
+</p>
+
+<blockquote align="center">
+  Reusable guidance for coding agents on practical architecture, Svelte, TypeScript, Tailwind, and interface motion.
+</blockquote>
 
 ## Skills in this repository
 
@@ -15,10 +24,14 @@ This repository contains the portable Codex skills maintained here. Keep machine
 
 ## Install
 
-Install the skills globally for Codex with the Vercel Skills CLI:
+Install with the [Skills CLI](https://github.com/vercel-labs/skills), choosing the skills and agents during setup:
 
 ```sh
-npx skills add 0xposed/skills --global --agent codex --skill '*' --yes
+npx skills add 0xposed/skills
 ```
 
-The Skills CLI accepts GitHub repositories as a source and supports global installation for Codex. To pull updates for installed skills, run `npx skills update`.
+Add `-g` to install across projects. To update installed skills, run `npx skills update`.
+
+For manual installation, copy the desired folders from `skills/` into your agent's supported skills directory, keeping each `SKILL.md` and its references together.
+
+Keep machine-specific agent settings, credentials, caches, plugins, and session data outside this repository.
