@@ -17,15 +17,14 @@ Build the smallest clear solution that meets the current requirements. Prefer co
 ## Keep complexity proportionate
 
 - Implement what the task needs now. Do not add speculative options, defensive branches, abstractions, folders, or layers for hypothetical future requirements.
-- Treat simplicity, reuse, and abstraction as tradeoffs, not universal rules. Consider the project's expected lifespan, scope, timeline, business value, team and contribution model, expected flexibility, roadmap uncertainty, and likely integration costs. Minimal isolated features can make later integration and consistency expensive; abstractions bring upfront design and maintenance costs. Choose based on the likely costs over this project's life.
-- For a fixed-term deliverable under a short deadline, favor reliable delivery and straightforward retirement over hypothetical long-term scale—not rushed, tangled code. Keep the implementation readable, coherent, and maintainable for its expected lifetime. For a long-lived product with recurring features or contributors, invest in boundaries when they reduce ongoing change and integration costs. A short lifespan does not excuse correctness, security, or operational requirements.
+- Balance abstraction against expected change, reuse, integration needs, and project lifespan. Favor reliable delivery and straightforward retirement for short-lived work; invest in boundaries when they reduce ongoing costs. Neither case excuses correctness or maintainability.
 - Use the rule of three as a prompt to reassess repeated logic, not a fixed abstraction threshold. A known shared invariant or integration need can justify a boundary sooner, while similar-looking code may still need to remain separate when its behavior differs.
 - Add a dependency only when it materially solves the problem better than the existing platform or project tools.
 - Keep functions, modules, and files focused. Split code when its size or mixed responsibilities make it hard to understand or change; keep small related code together when splitting it would only add navigation.
-- This applies to pages, components, classes, scripts, and modules. Extract a focused responsibility when that gives it a clear purpose and makes the main flow easier to follow. Avoid splitting mechanically by line count or by one-file-per-function rules.
+- Split by responsibility, not mechanical line limits or one-file-per-function rules.
 - When meaningful UI or control markup is repeated, extract it into a named reusable component and pass the changing content, state, or actions as props. For repeated non-UI logic, use an appropriate function or module instead. Do not create components for trivial one-line markup or merely to hide a repeated class string; use a shared class recipe for styling-only reuse.
 - Name files and folders for the responsibility they own. Add a folder when it creates a useful boundary or makes related code easier to find, not just to impose a standard layout.
-- When a folder contains modules intended for use outside that folder, expose them through an `index.ts` in the folder and keep its exports current as modules are added, renamed, or removed.
+- Add a public entrypoint such as `index.ts` when it clarifies a module boundary or improves consumer imports; do not require a barrel in every folder. Keep existing public exports current.
 
 ## Make changes easy to reason about
 
@@ -35,47 +34,3 @@ Build the smallest clear solution that meets the current requirements. Prefer co
 - Verify with the narrowest relevant project check when verification is needed; state what was and was not checked.
 
 Use language-, framework-, and domain-specific conventions where they improve correctness or clarity. These general principles should guide the approach, not override a project's established requirements.
-
-## Examples
-
-Examples use a fictional e-commerce app (catalog, products, cart, and checkout) for consistency. This context is illustrative, not a requirement for projects using the skill.
-
-- **DON'T:** Keep each feature's rules buried in its route/storage code, then make checkout reach into those internals and duplicate the rules:
-
-  ```ts
-  app.post('/checkout', async (request, reply) => {
-    const cart = await db.carts.findById(request.body.cartId);
-    const lines = await Promise.all(cart.items.map(async (item) => {
-      const product = await db.products.findById(item.productId);
-      if (!product || product.stock < item.quantity) {
-        throw new Error('Product unavailable');
-      }
-      return { productId: product.id, quantity: item.quantity, price: product.price };
-    }));
-
-    const order = await db.orders.create({ customerId: request.user.id, lines });
-    await db.carts.clear(cart.id);
-    return reply.code(201).send(order);
-  });
-  ```
-
-- **DO:** When checkout is a real requirement, introduce a workflow boundary that coordinates the existing capabilities through their contracts:
-
-  ```ts
-  app.post('/checkout', async (request, reply) => {
-    const order = await checkout.placeOrder({
-      customerId: request.user.id,
-      cartId: request.body.cartId
-    });
-
-    return reply.code(201).send(order);
-  });
-
-  async function placeOrder(input: PlaceOrderInput) {
-    const quote = await cart.quote(input.cartId);
-    const reservation = await inventory.reserve(quote.items);
-    return orders.create({ customerId: input.customerId, quote, reservation });
-  }
-  ```
-
-  `placeOrder` earns its boundary by owning a real cross-feature workflow; it is not a pass-through wrapper. Handle transaction, reservation, and retry semantics according to the application's actual guarantees. Do not create this layer before the integration need is real.

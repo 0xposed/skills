@@ -12,28 +12,9 @@ Use these conventions when writing or reviewing Svelte and SvelteKit code. First
 Use `programming-guidelines` for shared principles on scope, dependencies, and file boundaries.
 
 - For Svelte 5 component logic, props, events, data loading, and SSR-safe state, read [core-practices.md](references/core-practices.md).
-- For file organization and component boundaries, read [component-structure.md](references/component-structure.md).
-- When meaningful Svelte UI markup is repeated—including controls with the same visual and behavioral contract—extract it into a focused component with typed props/callbacks. Keep semantically different controls separate even if they share a small class recipe; avoid wrapper components that only rename a native element.
-- For framework-agnostic Tailwind styling and class reuse, use the `tailwind-guidelines` skill.
+- For file organization, component boundaries, and APIs for variants and composition, read [component-structure.md](references/component-structure.md).
+- For graphics organization, runtime ownership, and GSAP targeting, read [rendering-and-motion.md](references/rendering-and-motion.md) when working on rendering or animation.
+- Use Tailwind utilities by default for component styling. A Svelte `<style>` block is an escape hatch for specific effects, not the default home for ordinary styles. For exceptions and class reuse, use the `tailwind-guidelines` skill. Preserve established non-Tailwind projects unless a styling migration is requested.
 - Prefer current Svelte syntax for new code, but do not convert existing components just to modernize them.
 
 Keep changes localized and preserve existing behavior. Run project checks when the user requests verification.
-
-## Examples
-
-Examples use a fictional e-commerce app (catalog, products, cart, and checkout) for consistency. This context is illustrative, not a requirement for projects using the skill.
-
-- **DON'T:** Nest a component through folders that add no useful responsibility boundary:
-
-  ```text
-  src/lib/shop/catalog/products/cards/ProductCard.svelte
-  ```
-
-- **DO:** Follow the repository's existing domain structure:
-
-  ```text
-  src/lib/catalog/ProductCard.svelte
-  src/lib/catalog/index.ts
-  ```
-
-  These e-commerce paths are illustrative, not a required layout. Inspect the project and use folders where they clarify ownership or match established conventions.
