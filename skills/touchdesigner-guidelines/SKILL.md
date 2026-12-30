@@ -11,6 +11,10 @@ Use relevant official td-* skills when available. Where conventions conflict, fo
 
 Confirm the active TOE and target COMP. Inspect inputs, outputs, parameter modes and downstream references. Keep examples outside the reusable COMP. Preserve user values and automation.
 
+## Outputs
+
+Save generated screenshots and stills to "outputs/images" and videos to "outputs/videos" under the project root. Create folders as needed. Keep source assets and project files in their existing locations.
+
 ## Names
 
 - Name internal operators, instances, Python variables and functions in camelCase by purpose, such as shadowBlur or restoreSize. Skip routine type prefixes. Default names are fine during exploration. Name reference targets early.
