@@ -13,7 +13,13 @@ Confirm the active TOE and target COMP. Inspect inputs, outputs, parameter modes
 
 ## Outputs
 
-Save generated screenshots and stills to "outputs/images" and videos to "outputs/videos" under the project root. Create folders as needed. Keep source assets and project files in their existing locations.
+Save generated screenshots and stills to "Outputs/Images" and videos to "Outputs/Videos" under the project root. Create folders as needed. Save assistant-created project copies and manual backups to "Outputs/Projects". Leave the automatic TouchDesigner "Backup" folder and existing source projects alone.
+
+## Project folders
+
+Use Title Case for project folders. Prefer Media/Audio, Media/Videos, Media/Images, Media/Models for imported 3D assets, Media/Geometry for procedural geometry and point clouds, and Media/Channels for channel data. Preserve folders created by TouchDesigner and use project-relative paths where possible.
+
+When working through MCP, follow these folder conventions for generated files. Keep node names in camelCase as described below.
 
 ## Names
 
