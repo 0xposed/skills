@@ -27,6 +27,13 @@ When working through MCP, follow these folder conventions for generated files. K
 - Use PascalCase for exported components and Python classes, SCREAMING_SNAKE_CASE for constants and uTime or sColorMap for GLSL uniforms and samplers. Preserve API names and callbacks.
 - Pair Title Case labels with valid TouchDesigner identifiers, such as Pixel Size and Pixelsize. Check references before renaming.
 
+## Parameter labels
+
+- Use **Mix** for a 0–1 blend between the original and a processed layer or value, such as Effect Mix. Use 0 for the original and 1 for the processed result.
+- Use **Amount** or **Strength** for the intensity of an operation, such as Blur Amount or Noise Strength.
+- Use **Opacity** for a layer's visibility through its alpha. Use **Weight** for a contribution in a weighted combination.
+- Use the parameter's units when helpful, such as Rotation (Degrees) or Delay (Frames). Use **Enable** for a toggle that activates a feature.
+- Name controls for what they do. Keep labels consistent across related components and use useful slider ranges independently of hard limits.
 ## Networks
 
 - Give each component one job. Start with native TOPs for image processing. Use GLSL when custom processing warrants it.
