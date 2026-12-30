@@ -8,7 +8,7 @@
 </p>
 
 <blockquote align="center">
-  Practical guidance for repository setup, maintainable code, frontend development, and everyday Git workflows.
+  Practical guidance for repository setup, maintainable code, frontend development, TouchDesigner, and everyday Git workflows.
 </blockquote>
 
 ## Install
@@ -34,5 +34,11 @@ For manual installation, copy the desired folders from `skills/` into your agent
 - `svelte-guidelines`: apply Svelte and SvelteKit conventions with simple component boundaries.
 - `tailwind-guidelines`: use Tailwind first, with responsive utilities and the shared `cn` helper.
 - `typescript-guidelines`: keep TypeScript clear, accurately typed, and proportionate to the problem.
+
+### TouchDesigner
+
+- [TouchDesigner Guidelines](skills/touchdesigner-guidelines/SKILL.md) covers naming, layout, Null checkpoints and annotations.
+
+Install the [official TouchDesigner skills](https://github.com/TouchDesigner/TDMCPSkills) separately for technical guidance. Personal conventions take priority where they differ.
 
 Keep machine-specific agent settings, credentials, caches, plugins, and session data outside this repository.

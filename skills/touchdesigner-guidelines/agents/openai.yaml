@@ -1,0 +1,4 @@
+interface:
+  display_name: "TouchDesigner Guidelines"
+  short_description: "Apply personal naming, layout and network conventions"
+  default_prompt: "Use $touchdesigner-guidelines to organize this TouchDesigner network."

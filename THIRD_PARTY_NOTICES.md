@@ -1,5 +1,7 @@
 # Third-party notices
 
+## Interface skills
+
 Portions of the following files are adapted from Emil Kowalski's skills repository:
 
 - `skills/interface-motion/SKILL.md` and `skills/interface-motion/references/motion-recipes.md`, adapted from the design-engineering skill.
@@ -7,7 +9,7 @@ Portions of the following files are adapted from Emil Kowalski's skills reposito
 
 Source: <https://github.com/emilkowalski/skills>
 
-## MIT License
+### MIT License
 
 Copyright (c) 2026 Emil Kowalski
 
