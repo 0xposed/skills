@@ -38,6 +38,7 @@ For manual installation, copy the desired folders from `skills/` into your agent
 ### TouchDesigner
 
 - [TouchDesigner Guidelines](skills/touchdesigner-guidelines/SKILL.md) covers naming, layout, Null checkpoints and annotations.
+- [TouchDesigner Component Library](skills/touchdesigner-component-library/SKILL.md) covers reusable TOX exports, documentation and versioning.
 
 Install the [official TouchDesigner skills](https://github.com/TouchDesigner/TDMCPSkills) separately for technical guidance. Personal conventions take priority where they differ.
 

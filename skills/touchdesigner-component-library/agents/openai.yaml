@@ -1,0 +1,4 @@
+interface:
+  display_name: "TouchDesigner Component Library"
+  short_description: "Name, document, export and test reusable TOX files"
+  default_prompt: "Use $touchdesigner-component-library to package a TouchDesigner component for my collection."
