@@ -63,6 +63,10 @@ Document non-obvious units, neutral values and interactions in the guide. Preser
 
 When reviewing a control, check its actual mapping before naming it. Test the default and both ends of the slider, then check whether the label, units and direction match the result. For combined artistic controls, check that the range remains useful throughout and describe any important interactions. These examples are starting points, not fixed limits for every component.
 
+## DAT languages
+
+When creating or editing a DAT, set its language to match its content. Use Python for Python scripts, GLSL for shaders and Text for plain documentation or prose. Choose the appropriate language for other supported content types. Verify the setting after saving. This applies to standalone scripts, callbacks, shader DATs and reusable components across all TouchDesigner projects.
+
 ## Networks
 
 - Give each component one job. Start with native TOPs for image processing. Use GLSL when custom processing warrants it.
@@ -78,7 +82,7 @@ Use a medium neutral gray for Network Boxes (RGB 82, 84, 88 / 255) for readable 
 
 ## Node colors
 
-Use pure green (#00FF00) for In operators, blue (#3B82F6) for named checkpoint Nulls and fully saturated red (#FF0000) for Out operators. Keep these colors consistent across connector families and use descriptive names for multiple inputs or outputs. Keep processing nodes at their defaults and comments neutral. Only add a checkpoint when it serves a purpose. Set OP.color using RGB bytes divided by 255.
+Color In operators pure green (#00FF00), named checkpoint Nulls blue (#3B82F6) and Out operators fully saturated red (#FF0000). Apply the same colors across connector families. Use descriptive names for multiple inputs or outputs. Keep processing nodes at their defaults and comments neutral. Only add a checkpoint when it serves a purpose. Set OP.color using RGB bytes divided by 255.
 
 ## Check the result
 
