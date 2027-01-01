@@ -6,10 +6,10 @@ description: Apply Tailwind-first styling across frameworks, including responsiv
 
 ## Default to Tailwind
 
-- Use Tailwind utilities by default for layout, spacing, sizing, typography, color, borders, states, and responsive styling. Keep classes near the markup when that makes structure and styling easier to read.
-- Component scoping alone does not justify custom CSS. Reserve it for specific cases that utilities would make substantially harder to understand.
+- Use Tailwind utilities by default for ordinary styling. A long class list is fine when its individual utilities are readable. Use a small custom CSS rule when a single expression is unwieldy, such as a layered box shadow or a complex gradient. Judge the readability of the expression, not the number of classes.
+- Component scoping alone does not justify custom CSS. Keep ordinary utilities in the markup even when one effect needs a custom rule.
 - Valid exceptions include complex layered masks and compositing, custom multi-stage keyframes, and narrowly targeted library-generated markup whose classes cannot be controlled directly. A pseudo-element, hover state, or media query alone is not an exception. Keep specialized rules together and scoped to their owner where possible; one exception does not justify moving the component's remaining styling into CSS.
-- Reserve global CSS for genuinely global concerns such as Tailwind imports, fonts, theme tokens, resets, and shared base styles. Avoid moving ordinary component styles into separate CSS files without a reason.
+- Use global CSS for genuinely global concerns such as Tailwind imports, fonts, theme tokens, resets, shared base styles, and frequently reused custom utilities. Avoid moving ordinary component styles into separate CSS files without a reason.
 - Organize reusable theme values and typography roles centrally, then consume them through Tailwind utilities. For a single static theme, direct Tailwind v4 `@theme` tokens are enough. If the app needs multiple themes or semantic overrides, keep a small set of role-based CSS variables (for example, background/foreground, primary/primary-foreground, and border) and map them to utilities with `@theme inline`. Plain CSS variables alone do not create Tailwind utilities.
 - Borrow shadcn's semantic-token approach, not its entire token inventory or component conventions. Add roles only when the UI uses them; pair foreground and background roles deliberately and check contrast. Treat any reference stylesheet as an organizational example, not a palette or project structure to copy blindly.
 - Use inline styles for runtime values such as measured positions or progress. Keep static styling in Tailwind or CSS.
@@ -18,7 +18,7 @@ description: Apply Tailwind-first styling across frameworks, including responsiv
 ## Custom utilities
 
 - Prefer built-in utilities for ordinary styling and theme tokens for shared design values. Introduce custom utilities for recurring, cohesive visual treatments that standard utilities express poorly, such as a glass shadow or a directional mask fade.
-- Give each custom utility one stable visual meaning. For example, `shadow-glass` can group several inset shadows that consistently belong together. Keep genuinely shared utilities in the project's shared Tailwind stylesheet; keep one-off effects with their owner.
+- Give each custom utility one stable visual meaning. When a specialized effect is used frequently across the project, define it in the global Tailwind stylesheet with @utility in Tailwind v4. Apply it as a normal utility class. Keep one-off effects in the owning component's scoped CSS.
 - Do not create utilities solely to shorten class attributes. Avoid names such as `product-card` that bundle layout, typography, spacing, and interaction into a disguised component class; keep component structure and variant recipes in components or class maps.
 
 ## Responsive styles

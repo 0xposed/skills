@@ -31,6 +31,6 @@ Build the smallest clear solution that meets the current requirements. Prefer co
 - Keep side effects and important boundaries visible. Validate data at trust boundaries and handle errors where the code can make a useful decision.
 - Prefer direct control flow and clear names over clever or compressed code.
 - Make the smallest coherent change that solves the task. Explain meaningful trade-offs when more than one approach is reasonable.
-- Verify with the narrowest relevant project check when verification is needed; state what was and was not checked.
+- Follow project conventions and skill guidance while writing code. Do not run automated checks, type checking, linting, formatting, builds, tests, or browser verification unless the user explicitly requests them. The user handles the final pass through commit hooks or before committing.
 
 Use language-, framework-, and domain-specific conventions where they improve correctness or clarity. These general principles should guide the approach, not override a project's established requirements.
